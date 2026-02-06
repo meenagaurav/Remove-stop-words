@@ -1,0 +1,7 @@
+from inltk.inltk import get_stopwords
+import re
+
+def remove_stopwords_inltk(text, lang='en'):
+    stop_words = set(get_stopwords(lang))
+    tokens = re.findall(r'\b\w+\b', text.lower())
+    return " ".join([word for word in tokens if word not in stop_words])
